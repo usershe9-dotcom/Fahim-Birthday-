@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভ জন্মদিন মিতা (ফাহিম)!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #0b132b;
+      --bg-2: #1c2541;
+      --accent: #3a86ff;
+      --accent-soft: #8ecae6;
+      --paper: #fffdf9;
+      --ink: #1b263b;
+      --env-main: #2b59c3;
+      --env-dark: #1d3f8f;
+      --env-flap: #3b6fe0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .top-hint {
+      text-align: center;
+      margin-bottom: 28px;
+      z-index: 2;
+    }
+
+    .top-hint h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #f1faee;
+      margin-bottom: 6px;
+    }
+
+    .top-hint p {
+      font-size: 0.98rem;
+      color: var(--accent-soft);
+    }
+
+    /* Envelope Scene */
+    .scene {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 320px;
+      height: 210px;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+      margin-top: 20px;
+    }
+
+    .envelope-wrapper:hover:not(.open) {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-wrapper.open {
+      cursor: default;
+      height: 0;
+      margin-top: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, height 0.45s ease 0.2s, margin 0.45s ease 0.2s;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--env-main);
+      border-radius: 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      overflow: visible;
+    }
+
+    /* Bottom & side folds */
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, transparent 49.5%, var(--env-dark) 50%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      z-index: 3;
+    }
+
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(225deg, transparent 49.5%, #234bb0 50%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 2;
+    }
+
+    .right-fold {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: #254eb5;
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 2;
+    }
+
+    /* Top Flap */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 118px;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .envelope-wrapper.opening .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .seal {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffbe0b;
+      color: #1b263b;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      z-index: 5;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .envelope-wrapper.opening .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    /* Letter Card */
+    .letter-card {
+      display: none;
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      border-top: 6px solid var(--accent);
+      animation: letterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-card.visible {
+      display: block;
+    }
+
+    @keyframes letterReveal {
+      from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .letter-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--env-main);
+      background: #e8f1ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .letter-body {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #1e293b;
+      white-space: pre-line;
+      text-align: left;
+    }
+
+    .letter-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sign {
+      font-weight: 700;
+      color: var(--env-dark);
+      font-size: 1.05rem;
+    }
+
+    .btn-reset {
+      background: var(--env-main);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--env-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-hint" id="topHint">
+    <h1>মিতা (ফাহিম), তোমার জন্য একটা সারপ্রাইজ!</h1>
+    <p>খামের ওপর ক্লিক করে চিঠিটা খুলে দেখো</p>
+  </div>
+
+  <div class="scene">
+    <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="খাম খুলুন">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="right-fold"></div>
+        <div class="seal">💌</div>
+      </div>
+    </div>
+
+    <article class="letter-card" id="letterCard">
+      <div class="letter-header">
+        <span class="letter-tag">🎂 জন্মদিনের বিশেষ চিঠি</span>
+        <span style="font-size: 0.9rem; color: #64748b;">প্রাপক: ফাহিম (মিতা)</span>
+      </div>
+
+      <div class="letter-body">শুভ জন্মদিন, মিতা! আজকের দিনটা শুধুই তোমার, আর আমার কাছে তুমি সবসময়ই একটু আলাদা। ফাহিম নামটা আমরা দুজনেই ভাগ করে নিই বটে, কিন্তু তোমার ওই মিতা ডাকটার ভেতর যে আপন একটা অনুভূতি আছে, সেটা আর কারও সাথে মেলে না।
+
+আমাদের কত আড্ডা, কত হুটহাট প্ল্যান, আর কত না বলা গল্প জমে গেছে সময়ের সাথে সাথে। কখনো হাসাহাসি, কখনো সিরিয়াস কথা, আবার কখনো একদম বিনা কারণেই ঘণ্টার পর ঘণ্টা সময় কাটিয়ে দেওয়া—সব মিলিয়ে বন্ধুত্বটা সত্যিই দারুণ। বিপদে-আপদে পাশে থাকা কিংবা মন খারাপ থাকলে হালকা করার সেই চেষ্টাটা আমি খুব ভ্যালু করি।
+
+নতুন এই বছরে তোমার জন্য অনেক অনেক শুভকামনা। যে স্বপ্নগুলো নিয়ে ছুটছ, যে লক্ষ্যগুলো পূরণ করতে চাইছ, সব যেন খুব সুন্দরভাবে ধরা দেয়। সুস্থ থেকো, ভালো থেকো, আর সবসময় এমন হাসিখুশি থেকো। বয়স আরেকটা বাড়ল ঠিকই, তবে মনের সেই প্রাণবন্ত ভাবটা যেন কখনোই কমে না যায়।
+
+আজকে অনলাইনেই এই ছোট্ট চিঠিটা দিলাম, আর দেখা হলে বা সুযোগ মতো নিশ্চয়ই জম্পেশ আড্ডা আর ট্রিট বাকি রইল। আবারও অনেক অনেক ভালোবাসা আর শুভকামনা—হ্যাপি বার্থডে, মিতা!</div>
+
+      <div class="letter-footer">
+        <span class="sign">— তোমার বন্ধু</span>
+        <button class="btn-reset" id="closeBtn" type="button">খাম আবার বন্ধ করো</button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const letterCard = document.getElementById('letterCard');
+    const topHint = document.getElementById('topHint');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function launchConfetti() {
+      const colors = ['#ffbe0b', '#fb5607', '#ff006e', '#3a86ff', '#06d6a0', '#ffffff'];
+      for (let i = 0; i < 48; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4800);
+      }
+    }
+
+    function openEnvelope() {
+      if (envelopeWrapper.classList.contains('opening')) return;
+      envelopeWrapper.classList.add('opening');
+      launchConfetti();
+
+      setTimeout(() => {
+        envelopeWrapper.classList.add('open');
+        topHint.style.display = 'none';
+        letterCard.classList.add('visible');
+      }, 450);
+    }
+
+    function resetEnvelope() {
+      letterCard.classList.remove('visible');
+      topHint.style.display = 'block';
+      envelopeWrapper.classList.remove('open', 'opening');
+    }
+
+    envelopeWrapper.addEventListener('click', openEnvelope);
+    envelopeWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+    closeBtn.addEventListener('click', resetEnvelope);
+  </script>
+</body>
+  </html>
+  
